@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>뮤즈 캐릭터 아바타 프롬프트</title>
+<meta name="description" content="최애 캐릭터 하나만 고르고 복사 한 번. 뮤즈 앱에 붙여 넣으면 내 뮤즈 아바타가 바뀌어요.">
+<meta property="og:title" content="뮤즈 캐릭터 아바타 프롬프트">
+<meta property="og:description" content="최애 하나 고르고, 복사 한 번이면 끝">
+<meta property="og:image" content="https://ellieisfree.github.io/muse-avatar/og.png">
+<meta property="og:url" content="https://ellieisfree.github.io/muse-avatar/">
+<meta name="theme-color" content="#F6F3FC">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--peri:#6667AB;--ink:#15151C;--sub:#6B6B78;--line:#E6E2F0;--cream:#FBF8F3;--hl:#FFF08A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--cream);word-break:keep-all;letter-spacing:-.01em}
+.hero{padding:40px 22px 30px;background:radial-gradient(ellipse 80% 70% at 50% 48%,rgba(251,250,254,.92) 0%,rgba(251,250,254,.7) 55%,rgba(251,250,254,0) 100%),repeating-linear-gradient(0deg,rgba(102,103,171,.05) 0 22px,transparent 22px 44px),repeating-linear-gradient(90deg,rgba(102,103,171,.05) 0 22px,transparent 22px 44px),#FAF8FE;text-align:center}
+.logo{font-size:12px;font-weight:700;letter-spacing:.34em;color:#7C7BB0}
+h1{font-size:30px;line-height:1.3;margin:16px 0 10px;font-weight:900;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--peri)} .hl{background:linear-gradient(transparent 62%,var(--hl) 62%)}
+.lede{margin:0;color:#4A4A57;font-size:16px;font-weight:600}
+.steps{display:flex;gap:8px;justify-content:center;margin:20px 0 0;padding:0;list-style:none;flex-wrap:wrap}
+.steps li{background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;box-shadow:0 2px 0 var(--line)}
+.steps i{font-style:normal;color:var(--peri);margin-right:4px}
+main{max-width:560px;margin:0 auto;padding:26px 18px 140px}
+h2{font-size:20px;margin:0 0 14px;font-weight:800}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pick{all:unset;cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:20px;padding:12px 8px 14px;text-align:center;transition:transform .15s,border-color .15s,box-shadow .15s}
+.pick:active{transform:scale(.97)}
+.pick .ph{display:block;aspect-ratio:1;border-radius:14px;background:var(--cream);overflow:hidden}
+.pick img{width:100%;height:100%;object-fit:contain}
+.pick b{display:block;margin-top:10px;font-size:15px;font-weight:800}
+.pick small{display:block;margin-top:2px;font-size:12px;color:var(--sub)}
+.pick[aria-checked=true]{border-color:var(--peri);box-shadow:0 6px 18px rgba(102,103,171,.22)}
+.pick[aria-checked=true] b{color:var(--peri)}
+.pick:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
+.detail{margin-top:22px;background:#fff;border-radius:22px;padding:20px;border:1px solid var(--line)}
+.detail[hidden]{display:none}
+.dh{display:flex;align-items:center;gap:12px} .dh img{width:64px;height:64px;border-radius:14px;background:var(--cream);object-fit:contain}
+.dh b{font-size:19px;font-weight:900} .dh span{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.pr{position:relative;margin-top:16px;background:#F7F6FB;border-radius:14px;padding:14px 14px 0;font-size:14px;line-height:1.7;white-space:pre-wrap;max-height:170px;overflow:hidden}
+.pr:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,#F7F6FB)}
+.pr.open{max-height:none;padding-bottom:14px} .pr.open:after{display:none}
+.more{all:unset;cursor:pointer;display:block;margin:10px auto 0;font-size:14px;font-weight:700;color:var(--peri)}
+.empty{margin-top:22px;text-align:center;color:var(--sub);font-size:15px;padding:26px 0;border:2px dashed var(--line);border-radius:22px}
+.tips{margin-top:34px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:800;cursor:pointer;list-style:none} summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--peri)} details[open] summary:after{content:"–"}
+details p{margin:10px 0 0;color:#3a3a4a;font-size:15px;line-height:1.6}
+code{background:#F1EFF8;padding:2px 6px;border-radius:6px;font-family:inherit}
+footer{max-width:560px;margin:0 auto;padding:0 18px 40px;color:var(--sub);font-size:13px;line-height:1.6;text-align:center}
+footer a{color:var(--peri);font-weight:700;text-decoration:none}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--cream) 30%)}
+.cp{all:unset;cursor:pointer;display:block;max-width:528px;margin:0 auto;text-align:center;padding:17px;border-radius:16px;background:var(--peri);color:#fff;font-size:17px;font-weight:800;box-shadow:0 8px 20px rgba(102,103,171,.35)}
+.cp[disabled]{background:#C9C7DE;box-shadow:none;cursor:default}
+.cp.done{background:#2E9E6B}
+.cp:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style></head>
+<body>
+<header class="hero">
+  <div class="logo">ELLIE IS FREE</div>
+  <h1>내 뮤즈 아바타를<br><em><span class="hl">뭔</span>작귀로 바꾸기</em></h1>
+  <p class="lede">최애 하나 고르고, 복사 한 번이면 끝</p>
+  <ol class="steps"><li><i>1</i>캐릭터 고르기</li><li><i>2</i>복사하기</li><li><i>3</i>뮤즈에 붙여 넣기</li></ol>
+</header>
+<main>
+  <h2>최애 캐릭터를 골라 주세요</h2>
+  <div class="picks" role="radiogroup" aria-label="캐릭터 타입"><button class="pick" role="radio" aria-checked="false" data-k="malang"><span class="ph"><img src="images/malang.png" alt="흰 말랑이 예시"></span><b>흰 말랑이</b><small>겁 많고 소심한</small></button><button class="pick" role="radio" aria-checked="false" data-k="goyangi"><span class="ph"><img src="images/goyangi.png" alt="파란 고양이 예시"></span><b>파란 고양이</b><small>밝고 낙천적인</small></button><button class="pick" role="radio" aria-checked="false" data-k="tokki"><span class="ph"><img src="images/tokki.png" alt="노랑 토끼 예시"></span><b>노랑 토끼</b><small>엉뚱하고 에너지 넘치는</small></button></div>
+  <p class="empty" id="empty">위에서 캐릭터를 하나 누르면 프롬프트가 나와요</p>
+  <section class="detail" id="detail" hidden aria-live="polite">
+    <div class="dh"><img id="dImg" alt=""><div><b id="dName"></b><span id="dDesc"></span></div></div>
+    <div class="pr" id="dPr"></div>
+    <button class="more" id="more">프롬프트 전체 보기</button>
+  </section>
+  <section class="tips">
+    <h2>알아 두면 좋아요</h2>
+    <details><summary>후보가 여러 개 나오면?</summary><p>마음에 드는 하나를 고르면, 그게 내 뮤즈 얼굴이 돼요. 고르기 전까지는 원래 아바타가 그대로예요.</p></details>
+    <details><summary>마음에 안 드는 곳이 있으면?</summary><p>다른 건 그대로 두고 고칠 곳만 말해 보세요.<br><code>다른 건 그대로 두고 [고칠 곳]만 다시 그려줘</code></p></details>
+    <details><summary>나중에 바꾸고 싶으면?</summary><p>아바타를 눌러 상태 화면에서 다시 고르거나, 뮤즈한테 말로 부탁하면 돼요.</p></details>
+  </section>
+</main>
+<footer>
+  예시 그림은 이 프롬프트로 뮤즈에서 만든 결과예요. 결과는 매번 조금씩 달라요.<br>
+  공식과 관계없는 비공식 팬메이드예요.<br>
+  만든 사람 <a href="https://www.instagram.com/ellieisfree/" target="_blank" rel="noopener">@ellieisfree</a>
+</footer>
+<div class="bar"><button class="cp" id="cp" disabled>캐릭터를 먼저 골라 주세요</button></div>
+<script>
+const D={"malang": {"name": "흰 말랑이", "pers": "겁 많고 소심한", "desc": "흰 몸 · 반원 귀 · 울먹이는 얼굴", "img": "images/malang.png", "prompt": "내 뮤즈 캐릭터 아바타를 새로 만들어줘. 치이카와 스타일로 그려줘.\n\n공통 화풍: 2~3등신의 작고 동글동글한 체형으로 머리가 크고 팔다리는 짧게 그려줘. 두꺼운 짙은 갈색 손그림 외곽선으로 그리고, 파스텔 톤 단색으로 채색하고 그림자는 거의 넣지 마. 양 볼에는 분홍색 타원 볼터치를 넣고 그 안에 짧은 사선을 세 개씩 그려줘.\n\n타입은 흰 말랑이 타입으로 해줘. 아래 설명대로 컬러, 머리, 얼굴과 표정, 꼬리를 바꿔줘.\n- 흰 말랑이 타입: 정해진 동물 모티브 없이 작고 귀여운 무언가. 몸 전체 흰색, 머리 위 반원 모양의 작은 귀 두 개. 점처럼 작은 검은 눈에 하이라이트 하나, 울먹이는 듯 겁 많고 소심한 표정, 입은 작게 벌려 분홍색 혀가 살짝 보이게. 꼬리는 몸 뒤쪽 옆으로 살짝 보이는 하얀 작은 둥근 꼬리.\n\n소품 없이 캐릭터만 그려줘. 배경은 아무것도 없는 흰색 여백, 정면 전신으로 캐릭터를 크게 그려줘."}, "goyangi": {"name": "파란 고양이", "pers": "밝고 낙천적인", "desc": "파란 머리 · 파란 귀 · 활짝 웃는 얼굴", "img": "images/goyangi.png", "prompt": "내 뮤즈 캐릭터 아바타를 새로 만들어줘. 치이카와 스타일로 그려줘.\n\n공통 화풍: 2~3등신의 작고 동글동글한 체형으로 머리가 크고 팔다리는 짧게 그려줘. 두꺼운 짙은 갈색 손그림 외곽선으로 그리고, 파스텔 톤 단색으로 채색하고 그림자는 거의 넣지 마. 양 볼에는 분홍색 타원 볼터치를 넣고 그 안에 짧은 사선을 세 개씩 그려줘.\n\n타입은 파란 고양이 타입으로 해줘. 아래 설명대로 컬러, 머리, 얼굴과 표정, 꼬리를 바꿔줘.\n- 파란 고양이 타입: 고양이 모티브. 몸은 흰색, 정수리부터 눈썹 위까지 파란색 털이 5대5 가르마 모양으로 내려오고, 파란 무늬와 흰 얼굴의 경계선이 이마 가운데에서 뾰족하게 꺾임. 이마에 글자나 기호는 그리지 않음. 파란 무늬가 고양이 귀를 덮고 귀 전체와 꼬리 전체도 파란색. 점처럼 작은 검은 눈에 하이라이트 하나, 짧은 눈썹, 입을 벌리고 웃는 밝고 낙천적인 표정, 분홍색 혀와 작은 송곳니가 살짝 보임. 꼬리는 몸 옆으로 보이는 파란색 길쭉한 고양이 꼬리.\n\n소품 없이 캐릭터만 그려줘. 배경은 아무것도 없는 흰색 여백, 정면 전신으로 캐릭터를 크게 그려줘."}, "tokki": {"name": "노랑 토끼", "pers": "엉뚱하고 에너지 넘치는", "desc": "크림색 몸 · 긴 귀 · 동그랗게 벌린 입", "img": "images/tokki.png", "prompt": "내 뮤즈 캐릭터 아바타를 새로 만들어줘. 치이카와 스타일로 그려줘.\n\n공통 화풍: 2~3등신의 작고 동글동글한 체형으로 머리가 크고 팔다리는 짧게 그려줘. 두꺼운 짙은 갈색 손그림 외곽선으로 그리고, 파스텔 톤 단색으로 채색하고 그림자는 거의 넣지 마. 양 볼에는 분홍색 타원 볼터치를 넣고 그 안에 짧은 사선을 세 개씩 그려줘.\n\n타입은 노랑 토끼 타입으로 해줘. 아래 설명대로 컬러, 머리, 얼굴과 표정, 꼬리를 바꿔줘.\n- 노랑 토끼 타입: 토끼 모티브. 몸 전체 연노랑 크림색, 위로 길게 솟은 귀 안쪽 분홍색. 점처럼 작은 검은 눈에 하이라이트 하나, 높이 솟은 곡선 눈썹, 입은 작고 둥글게 벌려 분홍색 혀가 살짝 보이는 엉뚱하고 에너지 넘치는 표정. 꼬리는 몸 뒤쪽 옆으로 살짝 보이는 연한 노란색 작은 둥근 솜꼬리.\n\n소품 없이 캐릭터만 그려줘. 배경은 아무것도 없는 흰색 여백, 정면 전신으로 캐릭터를 크게 그려줘."}};
+let cur=null;const $=id=>document.getElementById(id);
+function pick(k){cur=k;const d=D[k];
+ document.querySelectorAll('.pick').forEach(b=>b.setAttribute('aria-checked',b.dataset.k===k));
+ $('empty').hidden=true;$('detail').hidden=false;$('dImg').src=d.img;$('dName').textContent=d.name+' 타입';$('dDesc').textContent=d.pers+' · '+d.desc;
+ $('dPr').textContent=d.prompt;$('dPr').classList.remove('open');$('more').textContent='프롬프트 전체 보기';
+ const c=$('cp');c.disabled=false;c.classList.remove('done');c.textContent=d.name+' 프롬프트 복사하기';
+ history.replaceState(null,'','#'+k);}
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.k)));
+$('more').onclick=()=>{const o=$('dPr').classList.toggle('open');$('more').textContent=o?'접기':'프롬프트 전체 보기'};
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
+$('cp').onclick=async()=>{if(!cur)return;const c=$('cp');const ok=await copy(D[cur].prompt);
+ if(ok){c.classList.add('done');c.textContent='복사됐어요! 뮤즈 앱에 붙여 넣으세요';setTimeout(()=>{c.classList.remove('done');c.textContent=D[cur].name+' 프롬프트 복사하기'},2500)}
+ else{$('dPr').classList.add('open');c.textContent='길게 눌러 직접 복사해 주세요'}};
+const h=location.hash.slice(1);if(D[h])pick(h);
+</script>
+</body></html>
