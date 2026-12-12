@@ -65,6 +65,11 @@ footer a{color:var(--peri);font-weight:700;text-decoration:none}
 .fn.l{margin:4px 0 14px;text-align:left}
 .dh span em{font-style:normal;font-size:12px;color:#8A8A95}
 footer .by{margin:14px 0 0;font-size:14px;color:var(--sub)}
+.fix{margin-top:16px;padding:14px 16px;border-radius:14px;background:#FFFBE0;border:1px solid #F3E7A3}
+.fix b{display:block;font-size:15px;font-weight:800}
+.fix p{margin:4px 0 10px;font-size:14px;line-height:1.55;color:#3a3a4a}
+.fix code{display:block;padding:10px 12px;border-radius:10px;background:#fff;font-size:14px;font-weight:700;color:var(--peri)}
+.fix .fn{margin:8px 0 0}
 </style></head>
 <body>
 <header class="hero">
@@ -72,7 +77,6 @@ footer .by{margin:14px 0 0;font-size:14px;color:var(--sub)}
   <h1>내 뮤즈 아바타를<br><em><span class="hl">뭔</span>작귀로 바꾸기</em></h1>
   <p class="lede">최애 하나 고르고, 복사 한 번이면 끝</p>
   <ol class="steps"><li><i>1</i>캐릭터 고르기</li><li><i>2</i>복사하기</li><li><i>3</i>붙여 넣고 후보 고르기</li></ol>
-  <p class="fn">후보를 고르기 전까지는 원래 아바타가 그대로예요</p>
 </header>
 <main>
   <h2>최애 캐릭터를 골라 주세요</h2>
@@ -82,6 +86,12 @@ footer .by{margin:14px 0 0;font-size:14px;color:var(--sub)}
     <div class="dh"><img id="dImg" alt=""><div><b id="dName"></b><span id="dDesc"></span></div></div>
     <div class="pr" id="dPr"></div>
     <button class="more" id="more">프롬프트 전체 보기</button>
+    <div class="fix">
+      <b>한 번에 딱 맞게 안 나와도 괜찮아요</b>
+      <p>생성형 AI라 결과가 매번 조금씩 달라요<br>마음에 안 드는 곳만 한 줄로 말해 보세요</p>
+      <code>다른 건 그대로 두고 [고칠 곳]만 다시 그려줘</code>
+      <p class="fn">예: 다른 건 그대로 두고<br>입만 작고 둥글게 다시 그려줘</p>
+    </div>
   </section>
   <section class="get">
     <h3>아직 뮤즈 앱이 없다면</h3>
@@ -94,12 +104,11 @@ footer .by{margin:14px 0 0;font-size:14px;color:var(--sub)}
   </section>
   <section class="tips">
     <h2>알아 두면 좋아요</h2>
-    <details><summary>마음에 안 드는 곳이 있으면?</summary><p>다른 건 그대로 두고<br>고칠 곳만 말해 보세요<br><code>다른 건 그대로 두고 [고칠 곳]만 다시 그려줘</code></p></details>
     <details><summary>나중에 바꾸고 싶으면?</summary><p>아바타를 눌러 상태 화면에서 다시 고르거나<br>뮤즈한테 말로 부탁하면 돼요</p></details>
   </section>
 </main>
 <footer>
-  <p class="fn">예시 그림은 이 프롬프트로 뮤즈에서 만든 결과예요<br>결과는 매번 조금씩 달라요</p>
+  <p class="fn">예시 그림은 이 프롬프트로 뮤즈에서 만든 결과예요</p>
   <p class="fn">공식과 관계없는 비공식 팬메이드예요</p>
   <p class="by">만든 사람 <a href="https://www.instagram.com/ellieisfree/" target="_blank" rel="noopener">@ellieisfree</a></p>
 </footer>
