@@ -80,7 +80,7 @@ footer .by{margin:14px 0 0;font-size:14px;color:var(--sub)}
 </header>
 <main>
   <h2>최애 캐릭터를 골라 주세요</h2>
-  <div class="picks" role="radiogroup" aria-label="캐릭터 타입"><button class="pick" role="radio" aria-checked="false" data-k="malang"><span class="ph"><img src="images/malang.png" alt="흰 말랑이 예시"></span><b>흰 말랑이</b><small>겁 많고 소심한</small></button><button class="pick" role="radio" aria-checked="false" data-k="goyangi"><span class="ph"><img src="images/goyangi.png" alt="파란 고양이 예시"></span><b>파란 고양이</b><small>밝고 낙천적인</small></button><button class="pick" role="radio" aria-checked="false" data-k="tokki"><span class="ph"><img src="images/tokki.png" alt="노랑 토끼 예시"></span><b>노랑 토끼</b><small>엉뚱하고<br>에너지 넘치는</small></button></div>
+  <div class="picks" role="radiogroup" aria-label="캐릭터 타입"><button class="pick" role="radio" aria-checked="false" data-k="malang"><span class="ph"><img src="images/malang.png" alt="흰 말랑이 예시"></span><b>흰 말랑이</b></button><button class="pick" role="radio" aria-checked="false" data-k="goyangi"><span class="ph"><img src="images/goyangi.png" alt="파란 고양이 예시"></span><b>파란 고양이</b></button><button class="pick" role="radio" aria-checked="false" data-k="tokki"><span class="ph"><img src="images/tokki.png" alt="노랑 토끼 예시"></span><b>노랑 토끼</b></button></div>
   <p class="empty" id="empty">위에서 캐릭터를 하나 누르면 프롬프트가 나와요</p>
   <section class="detail" id="detail" hidden aria-live="polite">
     <div class="dh"><img id="dImg" alt=""><div><b id="dName"></b><span id="dDesc"></span></div></div>
@@ -113,7 +113,7 @@ const D={"malang": {"name": "흰 말랑이", "pers": "겁 많고 소심한", "de
 let cur=null;const $=id=>document.getElementById(id);
 function pick(k){cur=k;const d=D[k];
  document.querySelectorAll('.pick').forEach(b=>b.setAttribute('aria-checked',b.dataset.k===k));
- $('empty').hidden=true;$('detail').hidden=false;$('dImg').src=d.img;$('dName').textContent=d.name+' 타입';$('dDesc').innerHTML=d.pers+'<br><em>'+d.desc+'</em>';
+ $('empty').hidden=true;$('detail').hidden=false;$('dImg').src=d.img;$('dName').textContent=d.name+' 타입';$('dDesc').textContent=d.desc;
  $('dPr').textContent=d.prompt;$('dPr').classList.remove('open');$('more').textContent='프롬프트 전체 보기';
  const c=$('cp');c.disabled=false;c.classList.remove('done');c.textContent=d.name+' 프롬프트 복사하기';
  history.replaceState(null,'','#'+k);}
